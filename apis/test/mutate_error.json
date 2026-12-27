@@ -1,0 +1,50 @@
+{
+  "code": 3,
+  "message": "Multiple mutations failed",
+  "details": [
+    {
+      "@type": "type.googleapis.com/myapp.MutationErrors",
+      "metadata": {
+        "opID": "uuid",
+        "message": "Create user failed",
+        "layer": "domain"
+      },
+      "fieldViolations": [{
+          "field": "email",
+          "reason": "INVALID_FORMAT",
+          "description": "Email không hợp lệ"
+        },
+        {
+          "field": "password",
+          "reason": "TOO_SHORT",
+          "description": "Password quá ngắn"
+        }
+      ]
+    },
+    {
+      "@type": "type.googleapis.com/myapp.MutationErrors",
+      "metadata": {
+        "opID": "uuid",
+        "message": "Create user failed",
+        "layer": "domain"
+      },
+      "fieldViolations": [{
+          "field": "email",
+          "reason": "INVALID_FORMAT",
+          "description": "Email không hợp lệ"
+        },
+        {
+          "field": "password",
+          "reason": "TOO_SHORT",
+          "description": "Password quá ngắn"
+        }
+      ]
+    },
+    {
+      "@type": "type.googleapis.com/myapp.DispatchSummary",
+      "total": 2,
+      "succeeded": 0,
+      "failed": 2 
+    }
+  ]
+}

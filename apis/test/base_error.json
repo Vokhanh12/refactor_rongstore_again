@@ -1,0 +1,22 @@
+{
+  "code": 3,
+  "message": "Validation failed",
+  "details": [
+    {
+      "@type": "type.googleapis.com/myapp.AppErrorInfo",
+      "metadata": {
+        "opID": "uuid",
+        "message": "Create user failed",
+        "layer": "domain"
+      },
+      "fieldViolations": [
+        {
+          "field": "email",
+          "code": "INVALID_FORMAT",
+          "message": "Email không hợp lệ",
+          "hint": "Nhập email đúng định dạng"
+        }
+      ]
+    }
+  ]
+}

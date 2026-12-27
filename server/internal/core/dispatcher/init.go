@@ -4,8 +4,6 @@ import (
 	"context"
 	"fmt"
 	"sync"
-
-	core "github.com/vokhanh12/refactor-rongstore-system/server/internal/core/errors"
 )
 
 type HandlerFunc func(ctx context.Context, payload any) (any, error)
@@ -37,14 +35,14 @@ func (d *Dispatcher) Register(action string, handler HandlerFunc) *Dispatcher {
 	return d
 }
 
-func (d *Dispatcher) Dispatch(ctx context.Context, action string, payload any) (any, error) {
+func (d *Dispatcher) Dispatch(ctx context.Context, operation Operation) (any, error) {
 	d.mu.RLock()
-	handler, exists := d.handlers[action]
+	handler, exists := d.handlers[operation.Action]
 	d.mu.RUnlock()
 
 	if !exists {
 		return nil, &core.HANDLER_NOT_FOUND
 	}
 
-	return handler(ctx, payload)
+	return handler(ctx, operation.Payload)
 }
