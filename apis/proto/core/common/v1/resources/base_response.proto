@@ -5,7 +5,7 @@ option go_package = "github.com/vokhanh12/refactor-rongstore-again/server/gen/pr
 import "google/protobuf/any.proto";
 import "core/common/v1/resources/metadata.proto";
 import "core/common/v1/resources/mutate_result.proto";
-import "core/common/v1/resources/view_result.proto";
+import "core/common/v1/resources/query_result.proto";
 
 message SuccessResponse {
   ResponseMetadata metadata = 1;    
@@ -16,7 +16,7 @@ message MutateResponse {
   repeated MutateResult mutate_results = 1;
 }
 
-message ViewResponse {
-  repeated ViewResult view_results = 1;
+message QueryResponse {
+  repeated QueryResult query_results = 1;
 }
 

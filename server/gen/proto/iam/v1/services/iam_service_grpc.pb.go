@@ -24,7 +24,7 @@ const (
 	IamService_Login_FullMethodName            = "/iam.v1.IamService/Login"
 	IamService_Handshake_FullMethodName        = "/iam.v1.IamService/Handshake"
 	IamService_StoreOwnerMutate_FullMethodName = "/iam.v1.IamService/StoreOwnerMutate"
-	IamService_StoreOwnerView_FullMethodName   = "/iam.v1.IamService/StoreOwnerView"
+	IamService_StoreOwnerQuery_FullMethodName  = "/iam.v1.IamService/StoreOwnerQuery"
 )
 
 // IamServiceClient is the client API for IamService service.
@@ -34,7 +34,7 @@ type IamServiceClient interface {
 	Login(ctx context.Context, in *resources.LoginRequest, opts ...grpc.CallOption) (*v1.SuccessResponse, error)
 	Handshake(ctx context.Context, in *resources.HandshakeRequest, opts ...grpc.CallOption) (*v1.SuccessResponse, error)
 	StoreOwnerMutate(ctx context.Context, in *resources.StoreOwnerMutateRequest, opts ...grpc.CallOption) (*v1.MutateResponse, error)
-	StoreOwnerView(ctx context.Context, in *resources.StoreOwnerViewRequest, opts ...grpc.CallOption) (*v1.ViewResponse, error)
+	StoreOwnerQuery(ctx context.Context, in *resources.StoreOwnerQueryRequest, opts ...grpc.CallOption) (*v1.QueryResponse, error)
 }
 
 type iamServiceClient struct {
@@ -75,10 +75,10 @@ func (c *iamServiceClient) StoreOwnerMutate(ctx context.Context, in *resources.S
 	return out, nil
 }
 
-func (c *iamServiceClient) StoreOwnerView(ctx context.Context, in *resources.StoreOwnerViewRequest, opts ...grpc.CallOption) (*v1.ViewResponse, error) {
+func (c *iamServiceClient) StoreOwnerQuery(ctx context.Context, in *resources.StoreOwnerQueryRequest, opts ...grpc.CallOption) (*v1.QueryResponse, error) {
 	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
-	out := new(v1.ViewResponse)
-	err := c.cc.Invoke(ctx, IamService_StoreOwnerView_FullMethodName, in, out, cOpts...)
+	out := new(v1.QueryResponse)
+	err := c.cc.Invoke(ctx, IamService_StoreOwnerQuery_FullMethodName, in, out, cOpts...)
 	if err != nil {
 		return nil, err
 	}
@@ -92,7 +92,7 @@ type IamServiceServer interface {
 	Login(context.Context, *resources.LoginRequest) (*v1.SuccessResponse, error)
 	Handshake(context.Context, *resources.HandshakeRequest) (*v1.SuccessResponse, error)
 	StoreOwnerMutate(context.Context, *resources.StoreOwnerMutateRequest) (*v1.MutateResponse, error)
-	StoreOwnerView(context.Context, *resources.StoreOwnerViewRequest) (*v1.ViewResponse, error)
+	StoreOwnerQuery(context.Context, *resources.StoreOwnerQueryRequest) (*v1.QueryResponse, error)
 	mustEmbedUnimplementedIamServiceServer()
 }
 
@@ -112,8 +112,8 @@ func (UnimplementedIamServiceServer) Handshake(context.Context, *resources.Hands
 func (UnimplementedIamServiceServer) StoreOwnerMutate(context.Context, *resources.StoreOwnerMutateRequest) (*v1.MutateResponse, error) {
 	return nil, status.Error(codes.Unimplemented, "method StoreOwnerMutate not implemented")
 }
-func (UnimplementedIamServiceServer) StoreOwnerView(context.Context, *resources.StoreOwnerViewRequest) (*v1.ViewResponse, error) {
-	return nil, status.Error(codes.Unimplemented, "method StoreOwnerView not implemented")
+func (UnimplementedIamServiceServer) StoreOwnerQuery(context.Context, *resources.StoreOwnerQueryRequest) (*v1.QueryResponse, error) {
+	return nil, status.Error(codes.Unimplemented, "method StoreOwnerQuery not implemented")
 }
 func (UnimplementedIamServiceServer) mustEmbedUnimplementedIamServiceServer() {}
 func (UnimplementedIamServiceServer) testEmbeddedByValue()                    {}
@@ -190,20 +190,20 @@ func _IamService_StoreOwnerMutate_Handler(srv interface{}, ctx context.Context, 
 	return interceptor(ctx, in, info, handler)
 }
 
-func _IamService_StoreOwnerView_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
-	in := new(resources.StoreOwnerViewRequest)
+func _IamService_StoreOwnerQuery_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(resources.StoreOwnerQueryRequest)
 	if err := dec(in); err != nil {
 		return nil, err
 	}
 	if interceptor == nil {
-		return srv.(IamServiceServer).StoreOwnerView(ctx, in)
+		return srv.(IamServiceServer).StoreOwnerQuery(ctx, in)
 	}
 	info := &grpc.UnaryServerInfo{
 		Server:     srv,
-		FullMethod: IamService_StoreOwnerView_FullMethodName,
+		FullMethod: IamService_StoreOwnerQuery_FullMethodName,
 	}
 	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
-		return srv.(IamServiceServer).StoreOwnerView(ctx, req.(*resources.StoreOwnerViewRequest))
+		return srv.(IamServiceServer).StoreOwnerQuery(ctx, req.(*resources.StoreOwnerQueryRequest))
 	}
 	return interceptor(ctx, in, info, handler)
 }
@@ -228,8 +228,8 @@ var IamService_ServiceDesc = grpc.ServiceDesc{
 			Handler:    _IamService_StoreOwnerMutate_Handler,
 		},
 		{
-			MethodName: "StoreOwnerView",
-			Handler:    _IamService_StoreOwnerView_Handler,
+			MethodName: "StoreOwnerQuery",
+			Handler:    _IamService_StoreOwnerQuery_Handler,
 		},
 	},
 	Streams:  []grpc.StreamDesc{},

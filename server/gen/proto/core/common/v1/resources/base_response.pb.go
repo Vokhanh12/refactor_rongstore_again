@@ -118,27 +118,27 @@ func (x *MutateResponse) GetMutateResults() []*MutateResult {
 	return nil
 }
 
-type ViewResponse struct {
+type QueryResponse struct {
 	state         protoimpl.MessageState `protogen:"open.v1"`
-	ViewResults   []*ViewResult          `protobuf:"bytes,1,rep,name=view_results,json=viewResults,proto3" json:"view_results,omitempty"`
+	QueryResults  []*QueryResult         `protobuf:"bytes,1,rep,name=query_results,json=queryResults,proto3" json:"query_results,omitempty"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
 }
 
-func (x *ViewResponse) Reset() {
-	*x = ViewResponse{}
+func (x *QueryResponse) Reset() {
+	*x = QueryResponse{}
 	mi := &file_core_common_v1_resources_base_response_proto_msgTypes[2]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
 
-func (x *ViewResponse) String() string {
+func (x *QueryResponse) String() string {
 	return protoimpl.X.MessageStringOf(x)
 }
 
-func (*ViewResponse) ProtoMessage() {}
+func (*QueryResponse) ProtoMessage() {}
 
-func (x *ViewResponse) ProtoReflect() protoreflect.Message {
+func (x *QueryResponse) ProtoReflect() protoreflect.Message {
 	mi := &file_core_common_v1_resources_base_response_proto_msgTypes[2]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
@@ -150,14 +150,14 @@ func (x *ViewResponse) ProtoReflect() protoreflect.Message {
 	return mi.MessageOf(x)
 }
 
-// Deprecated: Use ViewResponse.ProtoReflect.Descriptor instead.
-func (*ViewResponse) Descriptor() ([]byte, []int) {
+// Deprecated: Use QueryResponse.ProtoReflect.Descriptor instead.
+func (*QueryResponse) Descriptor() ([]byte, []int) {
 	return file_core_common_v1_resources_base_response_proto_rawDescGZIP(), []int{2}
 }
 
-func (x *ViewResponse) GetViewResults() []*ViewResult {
+func (x *QueryResponse) GetQueryResults() []*QueryResult {
 	if x != nil {
-		return x.ViewResults
+		return x.QueryResults
 	}
 	return nil
 }
@@ -166,14 +166,14 @@ var File_core_common_v1_resources_base_response_proto protoreflect.FileDescripto
 
 const file_core_common_v1_resources_base_response_proto_rawDesc = "" +
 	"\n" +
-	",core/common/v1/resources/base_response.proto\x12\tcommon.v1\x1a\x19google/protobuf/any.proto\x1a'core/common/v1/resources/metadata.proto\x1a,core/common/v1/resources/mutate_result.proto\x1a*core/common/v1/resources/view_result.proto\"t\n" +
+	",core/common/v1/resources/base_response.proto\x12\tcommon.v1\x1a\x19google/protobuf/any.proto\x1a'core/common/v1/resources/metadata.proto\x1a,core/common/v1/resources/mutate_result.proto\x1a+core/common/v1/resources/query_result.proto\"t\n" +
 	"\x0fSuccessResponse\x127\n" +
 	"\bmetadata\x18\x01 \x01(\v2\x1b.common.v1.ResponseMetadataR\bmetadata\x12(\n" +
 	"\x04data\x18\x02 \x01(\v2\x14.google.protobuf.AnyR\x04data\"P\n" +
 	"\x0eMutateResponse\x12>\n" +
-	"\x0emutate_results\x18\x01 \x03(\v2\x17.common.v1.MutateResultR\rmutateResults\"H\n" +
-	"\fViewResponse\x128\n" +
-	"\fview_results\x18\x01 \x03(\v2\x15.common.v1.ViewResultR\vviewResultsBXZVgithub.com/vokhanh12/refactor-rongstore-again/server/gen/proto/core/common/v1;commonv1b\x06proto3"
+	"\x0emutate_results\x18\x01 \x03(\v2\x17.common.v1.MutateResultR\rmutateResults\"L\n" +
+	"\rQueryResponse\x12;\n" +
+	"\rquery_results\x18\x01 \x03(\v2\x16.common.v1.QueryResultR\fqueryResultsBXZVgithub.com/vokhanh12/refactor-rongstore-again/server/gen/proto/core/common/v1;commonv1b\x06proto3"
 
 var (
 	file_core_common_v1_resources_base_response_proto_rawDescOnce sync.Once
@@ -191,17 +191,17 @@ var file_core_common_v1_resources_base_response_proto_msgTypes = make([]protoimp
 var file_core_common_v1_resources_base_response_proto_goTypes = []any{
 	(*SuccessResponse)(nil),  // 0: common.v1.SuccessResponse
 	(*MutateResponse)(nil),   // 1: common.v1.MutateResponse
-	(*ViewResponse)(nil),     // 2: common.v1.ViewResponse
+	(*QueryResponse)(nil),    // 2: common.v1.QueryResponse
 	(*ResponseMetadata)(nil), // 3: common.v1.ResponseMetadata
 	(*anypb.Any)(nil),        // 4: google.protobuf.Any
 	(*MutateResult)(nil),     // 5: common.v1.MutateResult
-	(*ViewResult)(nil),       // 6: common.v1.ViewResult
+	(*QueryResult)(nil),      // 6: common.v1.QueryResult
 }
 var file_core_common_v1_resources_base_response_proto_depIdxs = []int32{
 	3, // 0: common.v1.SuccessResponse.metadata:type_name -> common.v1.ResponseMetadata
 	4, // 1: common.v1.SuccessResponse.data:type_name -> google.protobuf.Any
 	5, // 2: common.v1.MutateResponse.mutate_results:type_name -> common.v1.MutateResult
-	6, // 3: common.v1.ViewResponse.view_results:type_name -> common.v1.ViewResult
+	6, // 3: common.v1.QueryResponse.query_results:type_name -> common.v1.QueryResult
 	4, // [4:4] is the sub-list for method output_type
 	4, // [4:4] is the sub-list for method input_type
 	4, // [4:4] is the sub-list for extension type_name
@@ -216,7 +216,7 @@ func file_core_common_v1_resources_base_response_proto_init() {
 	}
 	file_core_common_v1_resources_metadata_proto_init()
 	file_core_common_v1_resources_mutate_result_proto_init()
-	file_core_common_v1_resources_view_result_proto_init()
+	file_core_common_v1_resources_query_result_proto_init()
 	type x struct{}
 	out := protoimpl.TypeBuilder{
 		File: protoimpl.DescBuilder{

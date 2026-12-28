@@ -80,18 +80,18 @@ func HandleMutate[TMut any](
 }
 
 // HandleMutate dùng chung cho mọi handler có mảng mutations gen từ proto
-func HandleView[TVie any](
+func HandleQuery[TQue any](
 	ctx context.Context,
-	views []TVie,
+	queries []TQue,
 	uc core.DispatcherUseCase,
-	toOp func(TVie) (dp.Operation, error),
-	fromResult func(dp.Operation, any) (comv1rs.ViewResult, error),
-) (*comv1rs.ViewResponse, error) {
-	results := make([]*comv1rs.ViewResult, 0, len(views))
+	toOp func(TQue) (dp.Operation, error),
+	fromResult func(dp.Operation, any) (comv1rs.QueryResult, error),
+) (*comv1rs.QueryResponse, error) {
+	results := make([]*comv1rs.QueryResult, 0, len(queries))
 	var batchErrors *errspec.BatchErrors
 
-	for _, view := range views {
-		op, err := toOp(view)
+	for _, query := range queries {
+		op, err := toOp(query)
 		if err != nil {
 			return nil, err
 		}
@@ -112,12 +112,12 @@ func HandleView[TVie any](
 	}
 
 	if batchErrors != nil && !batchErrors.Empty() {
-		return &comv1rs.ViewResponse{
-			ViewResults: results,
+		return &comv1rs.QueryResponse{
+			QueryResults: results,
 		}, batchErrors
 	}
 
-	return &comv1rs.ViewResponse{
-		ViewResults: results,
+	return &comv1rs.QueryResponse{
+		QueryResults: results,
 	}, nil
 }

@@ -1,7 +1,7 @@
 {
   "swagger": "2.0",
   "info": {
-    "title": "core/common/v1/resources/view_result.proto",
+    "title": "core/common/v1/resources/query_result.proto",
     "version": "version not set"
   },
   "consumes": [

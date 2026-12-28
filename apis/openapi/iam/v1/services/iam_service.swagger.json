@@ -112,14 +112,14 @@
         ]
       }
     },
-    "/v1/store-owners:view": {
+    "/v1/store-owners:query": {
       "post": {
-        "operationId": "IamService_StoreOwnerView",
+        "operationId": "IamService_StoreOwnerQuery",
         "responses": {
           "200": {
             "description": "A successful response.",
             "schema": {
-              "$ref": "#/definitions/v1ViewResponse"
+              "$ref": "#/definitions/v1QueryResponse"
             }
           },
           "default": {
@@ -135,7 +135,7 @@
             "in": "body",
             "required": true,
             "schema": {
-              "$ref": "#/definitions/v1StoreOwnerViewRequest"
+              "$ref": "#/definitions/v1StoreOwnerQueryRequest"
             }
           }
         ],
@@ -185,7 +185,7 @@
         }
       }
     },
-    "StoreOwnerViewSearchByTiles": {
+    "StoreOwnerQuerySearchByTiles": {
       "type": "object",
       "properties": {
         "zoom": {
@@ -197,17 +197,17 @@
         }
       }
     },
-    "iamV1StoreOwnerView": {
+    "iamV1StoreOwnerQuery": {
       "type": "object",
       "properties": {
         "opId": {
           "type": "string"
         },
         "search": {
-          "$ref": "#/definitions/v1StoreOwnerViewSearch"
+          "$ref": "#/definitions/v1StoreOwnerQuerySearch"
         },
         "searchByTiles": {
-          "$ref": "#/definitions/StoreOwnerViewSearchByTiles"
+          "$ref": "#/definitions/StoreOwnerQuerySearchByTiles"
         }
       }
     },
@@ -373,6 +373,39 @@
         }
       }
     },
+    "v1QueryResponse": {
+      "type": "object",
+      "properties": {
+        "queryResults": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "$ref": "#/definitions/v1QueryResult"
+          }
+        }
+      }
+    },
+    "v1QueryResult": {
+      "type": "object",
+      "properties": {
+        "metadata": {
+          "$ref": "#/definitions/v1ResponseMetadata"
+        },
+        "data": {
+          "$ref": "#/definitions/protobufAny"
+        },
+        "pagination": {
+          "$ref": "#/definitions/v1Pagination"
+        },
+        "warnings": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "$ref": "#/definitions/v1Warning"
+          }
+        }
+      }
+    },
     "v1ResponseMetadata": {
       "type": "object",
       "properties": {
@@ -520,19 +553,19 @@
         }
       }
     },
-    "v1StoreOwnerViewRequest": {
+    "v1StoreOwnerQueryRequest": {
       "type": "object",
       "properties": {
-        "views": {
+        "queries": {
           "type": "array",
           "items": {
             "type": "object",
-            "$ref": "#/definitions/iamV1StoreOwnerView"
+            "$ref": "#/definitions/iamV1StoreOwnerQuery"
           }
         }
       }
     },
-    "v1StoreOwnerViewSearch": {
+    "v1StoreOwnerQuerySearch": {
       "type": "object",
       "properties": {
         "common": {
@@ -548,39 +581,6 @@
         },
         "data": {
           "$ref": "#/definitions/protobufAny"
-        }
-      }
-    },
-    "v1ViewResponse": {
-      "type": "object",
-      "properties": {
-        "viewResults": {
-          "type": "array",
-          "items": {
-            "type": "object",
-            "$ref": "#/definitions/v1ViewResult"
-          }
-        }
-      }
-    },
-    "v1ViewResult": {
-      "type": "object",
-      "properties": {
-        "metadata": {
-          "$ref": "#/definitions/v1ResponseMetadata"
-        },
-        "data": {
-          "$ref": "#/definitions/protobufAny"
-        },
-        "pagination": {
-          "$ref": "#/definitions/v1Pagination"
-        },
-        "warnings": {
-          "type": "array",
-          "items": {
-            "type": "object",
-            "$ref": "#/definitions/v1Warning"
-          }
         }
       }
     },

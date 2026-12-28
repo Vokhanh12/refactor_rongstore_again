@@ -11,13 +11,13 @@ import (
 
 type Handler struct {
 	roleMutateUsecase core.DispatcherUseCase
-	roleViewusecase   core.DispatcherUseCase
+	roleQueryusecase  core.DispatcherUseCase
 }
 
-func NewHandler(mutateUc core.DispatcherUseCase, viewUc core.DispatcherUseCase) *Handler {
+func NewHandler(mutateUc core.DispatcherUseCase, queryUc core.DispatcherUseCase) *Handler {
 	return &Handler{
 		roleMutateUsecase: mutateUc,
-		roleViewusecase:   viewUc,
+		roleQueryusecase:  queryUc,
 	}
 }
 
@@ -35,14 +35,14 @@ func (h *Handler) RoleMutate(
 	)
 }
 
-func (h *Handler) RoleView(
+func (h *Handler) RoleQuery(
 	ctx context.Context,
 	req *authzv1rs.RoleViewRequest,
-) (*comv1rs.ViewResponse, error) {
+) (*comv1rs.QueryResponse, error) {
 
-	return com.HandleView(
+	return com.HandleQuery(
 		ctx,
-		req.Mutations,
+		req.Queries,
 		h.roleMutateUsecase,
 		toMutateCommand,
 		fromMutateResult,

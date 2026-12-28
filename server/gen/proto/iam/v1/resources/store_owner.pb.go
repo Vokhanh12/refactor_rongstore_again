@@ -299,32 +299,32 @@ func (x *StoreOwnerMutateRequest) GetMutations() []*StoreOwnerMutation {
 	return nil
 }
 
-type StoreOwnerView struct {
+type StoreOwnerQuery struct {
 	state protoimpl.MessageState `protogen:"open.v1"`
 	OpId  string                 `protobuf:"bytes,1,opt,name=op_id,json=opId,proto3" json:"op_id,omitempty"`
 	// Types that are valid to be assigned to Action:
 	//
-	//	*StoreOwnerView_Search_
-	//	*StoreOwnerView_SearchByTiles_
-	Action        isStoreOwnerView_Action `protobuf_oneof:"action"`
+	//	*StoreOwnerQuery_Search_
+	//	*StoreOwnerQuery_SearchByTiles_
+	Action        isStoreOwnerQuery_Action `protobuf_oneof:"action"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
 }
 
-func (x *StoreOwnerView) Reset() {
-	*x = StoreOwnerView{}
+func (x *StoreOwnerQuery) Reset() {
+	*x = StoreOwnerQuery{}
 	mi := &file_iam_v1_resources_store_owner_proto_msgTypes[3]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
 
-func (x *StoreOwnerView) String() string {
+func (x *StoreOwnerQuery) String() string {
 	return protoimpl.X.MessageStringOf(x)
 }
 
-func (*StoreOwnerView) ProtoMessage() {}
+func (*StoreOwnerQuery) ProtoMessage() {}
 
-func (x *StoreOwnerView) ProtoReflect() protoreflect.Message {
+func (x *StoreOwnerQuery) ProtoReflect() protoreflect.Message {
 	mi := &file_iam_v1_resources_store_owner_proto_msgTypes[3]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
@@ -336,80 +336,80 @@ func (x *StoreOwnerView) ProtoReflect() protoreflect.Message {
 	return mi.MessageOf(x)
 }
 
-// Deprecated: Use StoreOwnerView.ProtoReflect.Descriptor instead.
-func (*StoreOwnerView) Descriptor() ([]byte, []int) {
+// Deprecated: Use StoreOwnerQuery.ProtoReflect.Descriptor instead.
+func (*StoreOwnerQuery) Descriptor() ([]byte, []int) {
 	return file_iam_v1_resources_store_owner_proto_rawDescGZIP(), []int{3}
 }
 
-func (x *StoreOwnerView) GetOpId() string {
+func (x *StoreOwnerQuery) GetOpId() string {
 	if x != nil {
 		return x.OpId
 	}
 	return ""
 }
 
-func (x *StoreOwnerView) GetAction() isStoreOwnerView_Action {
+func (x *StoreOwnerQuery) GetAction() isStoreOwnerQuery_Action {
 	if x != nil {
 		return x.Action
 	}
 	return nil
 }
 
-func (x *StoreOwnerView) GetSearch() *StoreOwnerView_Search {
+func (x *StoreOwnerQuery) GetSearch() *StoreOwnerQuery_Search {
 	if x != nil {
-		if x, ok := x.Action.(*StoreOwnerView_Search_); ok {
+		if x, ok := x.Action.(*StoreOwnerQuery_Search_); ok {
 			return x.Search
 		}
 	}
 	return nil
 }
 
-func (x *StoreOwnerView) GetSearchByTiles() *StoreOwnerView_SearchByTiles {
+func (x *StoreOwnerQuery) GetSearchByTiles() *StoreOwnerQuery_SearchByTiles {
 	if x != nil {
-		if x, ok := x.Action.(*StoreOwnerView_SearchByTiles_); ok {
+		if x, ok := x.Action.(*StoreOwnerQuery_SearchByTiles_); ok {
 			return x.SearchByTiles
 		}
 	}
 	return nil
 }
 
-type isStoreOwnerView_Action interface {
-	isStoreOwnerView_Action()
+type isStoreOwnerQuery_Action interface {
+	isStoreOwnerQuery_Action()
 }
 
-type StoreOwnerView_Search_ struct {
-	Search *StoreOwnerView_Search `protobuf:"bytes,2,opt,name=search,proto3,oneof"`
+type StoreOwnerQuery_Search_ struct {
+	Search *StoreOwnerQuery_Search `protobuf:"bytes,2,opt,name=search,proto3,oneof"`
 }
 
-type StoreOwnerView_SearchByTiles_ struct {
-	SearchByTiles *StoreOwnerView_SearchByTiles `protobuf:"bytes,3,opt,name=search_by_tiles,json=searchByTiles,proto3,oneof"`
+type StoreOwnerQuery_SearchByTiles_ struct {
+	SearchByTiles *StoreOwnerQuery_SearchByTiles `protobuf:"bytes,3,opt,name=search_by_tiles,json=searchByTiles,proto3,oneof"`
 }
 
-func (*StoreOwnerView_Search_) isStoreOwnerView_Action() {}
+func (*StoreOwnerQuery_Search_) isStoreOwnerQuery_Action() {}
 
-func (*StoreOwnerView_SearchByTiles_) isStoreOwnerView_Action() {}
+func (*StoreOwnerQuery_SearchByTiles_) isStoreOwnerQuery_Action() {}
 
-type StoreOwnerViewRequest struct {
+type StoreOwnerQueryRequest struct {
 	state         protoimpl.MessageState `protogen:"open.v1"`
-	Views         []*StoreOwnerView      `protobuf:"bytes,1,rep,name=views,proto3" json:"views,omitempty"`
+	Queries       []*StoreOwnerQuery     `protobuf:"bytes,1,rep,name=queries,proto3" json:"queries,omitempty"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
 }
 
-func (x *StoreOwnerViewRequest) Reset() {
-	*x = StoreOwnerViewRequest{}
+func (x *StoreOwnerQueryRequest) Reset() {
+	*x = StoreOwnerQueryRequest{}
 	mi := &file_iam_v1_resources_store_owner_proto_msgTypes[4]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
 
-func (x *StoreOwnerViewRequest) String() string {
+func (x *StoreOwnerQueryRequest) String() string {
 	return protoimpl.X.MessageStringOf(x)
 }
 
-func (*StoreOwnerViewRequest) ProtoMessage() {}
+func (*StoreOwnerQueryRequest) ProtoMessage() {}
 
-func (x *StoreOwnerViewRequest) ProtoReflect() protoreflect.Message {
+func (x *StoreOwnerQueryRequest) ProtoReflect() protoreflect.Message {
 	mi := &file_iam_v1_resources_store_owner_proto_msgTypes[4]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
@@ -421,14 +421,14 @@ func (x *StoreOwnerViewRequest) ProtoReflect() protoreflect.Message {
 	return mi.MessageOf(x)
 }
 
-// Deprecated: Use StoreOwnerViewRequest.ProtoReflect.Descriptor instead.
-func (*StoreOwnerViewRequest) Descriptor() ([]byte, []int) {
+// Deprecated: Use StoreOwnerQueryRequest.ProtoReflect.Descriptor instead.
+func (*StoreOwnerQueryRequest) Descriptor() ([]byte, []int) {
 	return file_iam_v1_resources_store_owner_proto_rawDescGZIP(), []int{4}
 }
 
-func (x *StoreOwnerViewRequest) GetViews() []*StoreOwnerView {
+func (x *StoreOwnerQueryRequest) GetQueries() []*StoreOwnerQuery {
 	if x != nil {
-		return x.Views
+		return x.Queries
 	}
 	return nil
 }
@@ -849,27 +849,27 @@ func (*StoreOwnerMutation_Delete_Data) Descriptor() ([]byte, []int) {
 	return file_iam_v1_resources_store_owner_proto_rawDescGZIP(), []int{1, 3, 0}
 }
 
-type StoreOwnerView_Search struct {
+type StoreOwnerQuery_Search struct {
 	state         protoimpl.MessageState `protogen:"open.v1"`
 	Common        *v1.SearchCriteria     `protobuf:"bytes,1,opt,name=common,proto3" json:"common,omitempty"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
 }
 
-func (x *StoreOwnerView_Search) Reset() {
-	*x = StoreOwnerView_Search{}
+func (x *StoreOwnerQuery_Search) Reset() {
+	*x = StoreOwnerQuery_Search{}
 	mi := &file_iam_v1_resources_store_owner_proto_msgTypes[13]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
 
-func (x *StoreOwnerView_Search) String() string {
+func (x *StoreOwnerQuery_Search) String() string {
 	return protoimpl.X.MessageStringOf(x)
 }
 
-func (*StoreOwnerView_Search) ProtoMessage() {}
+func (*StoreOwnerQuery_Search) ProtoMessage() {}
 
-func (x *StoreOwnerView_Search) ProtoReflect() protoreflect.Message {
+func (x *StoreOwnerQuery_Search) ProtoReflect() protoreflect.Message {
 	mi := &file_iam_v1_resources_store_owner_proto_msgTypes[13]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
@@ -881,40 +881,40 @@ func (x *StoreOwnerView_Search) ProtoReflect() protoreflect.Message {
 	return mi.MessageOf(x)
 }
 
-// Deprecated: Use StoreOwnerView_Search.ProtoReflect.Descriptor instead.
-func (*StoreOwnerView_Search) Descriptor() ([]byte, []int) {
+// Deprecated: Use StoreOwnerQuery_Search.ProtoReflect.Descriptor instead.
+func (*StoreOwnerQuery_Search) Descriptor() ([]byte, []int) {
 	return file_iam_v1_resources_store_owner_proto_rawDescGZIP(), []int{3, 0}
 }
 
-func (x *StoreOwnerView_Search) GetCommon() *v1.SearchCriteria {
+func (x *StoreOwnerQuery_Search) GetCommon() *v1.SearchCriteria {
 	if x != nil {
 		return x.Common
 	}
 	return nil
 }
 
-type StoreOwnerView_SearchByTiles struct {
-	state         protoimpl.MessageState                  `protogen:"open.v1"`
-	Zoom          int32                                   `protobuf:"varint,1,opt,name=zoom,proto3" json:"zoom,omitempty"`
-	TileRange     *StoreOwnerView_SearchByTiles_TileRange `protobuf:"bytes,2,opt,name=tile_range,json=tileRange,proto3" json:"tile_range,omitempty"`
+type StoreOwnerQuery_SearchByTiles struct {
+	state         protoimpl.MessageState                   `protogen:"open.v1"`
+	Zoom          int32                                    `protobuf:"varint,1,opt,name=zoom,proto3" json:"zoom,omitempty"`
+	TileRange     *StoreOwnerQuery_SearchByTiles_TileRange `protobuf:"bytes,2,opt,name=tile_range,json=tileRange,proto3" json:"tile_range,omitempty"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
 }
 
-func (x *StoreOwnerView_SearchByTiles) Reset() {
-	*x = StoreOwnerView_SearchByTiles{}
+func (x *StoreOwnerQuery_SearchByTiles) Reset() {
+	*x = StoreOwnerQuery_SearchByTiles{}
 	mi := &file_iam_v1_resources_store_owner_proto_msgTypes[14]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
 
-func (x *StoreOwnerView_SearchByTiles) String() string {
+func (x *StoreOwnerQuery_SearchByTiles) String() string {
 	return protoimpl.X.MessageStringOf(x)
 }
 
-func (*StoreOwnerView_SearchByTiles) ProtoMessage() {}
+func (*StoreOwnerQuery_SearchByTiles) ProtoMessage() {}
 
-func (x *StoreOwnerView_SearchByTiles) ProtoReflect() protoreflect.Message {
+func (x *StoreOwnerQuery_SearchByTiles) ProtoReflect() protoreflect.Message {
 	mi := &file_iam_v1_resources_store_owner_proto_msgTypes[14]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
@@ -926,26 +926,26 @@ func (x *StoreOwnerView_SearchByTiles) ProtoReflect() protoreflect.Message {
 	return mi.MessageOf(x)
 }
 
-// Deprecated: Use StoreOwnerView_SearchByTiles.ProtoReflect.Descriptor instead.
-func (*StoreOwnerView_SearchByTiles) Descriptor() ([]byte, []int) {
+// Deprecated: Use StoreOwnerQuery_SearchByTiles.ProtoReflect.Descriptor instead.
+func (*StoreOwnerQuery_SearchByTiles) Descriptor() ([]byte, []int) {
 	return file_iam_v1_resources_store_owner_proto_rawDescGZIP(), []int{3, 1}
 }
 
-func (x *StoreOwnerView_SearchByTiles) GetZoom() int32 {
+func (x *StoreOwnerQuery_SearchByTiles) GetZoom() int32 {
 	if x != nil {
 		return x.Zoom
 	}
 	return 0
 }
 
-func (x *StoreOwnerView_SearchByTiles) GetTileRange() *StoreOwnerView_SearchByTiles_TileRange {
+func (x *StoreOwnerQuery_SearchByTiles) GetTileRange() *StoreOwnerQuery_SearchByTiles_TileRange {
 	if x != nil {
 		return x.TileRange
 	}
 	return nil
 }
 
-type StoreOwnerView_Search_Data struct {
+type StoreOwnerQuery_Search_Data struct {
 	state         protoimpl.MessageState `protogen:"open.v1"`
 	Results       []*StoreOwner          `protobuf:"bytes,1,rep,name=results,proto3" json:"results,omitempty"`
 	Total         int64                  `protobuf:"varint,2,opt,name=total,proto3" json:"total,omitempty"`
@@ -953,20 +953,20 @@ type StoreOwnerView_Search_Data struct {
 	sizeCache     protoimpl.SizeCache
 }
 
-func (x *StoreOwnerView_Search_Data) Reset() {
-	*x = StoreOwnerView_Search_Data{}
+func (x *StoreOwnerQuery_Search_Data) Reset() {
+	*x = StoreOwnerQuery_Search_Data{}
 	mi := &file_iam_v1_resources_store_owner_proto_msgTypes[15]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
 
-func (x *StoreOwnerView_Search_Data) String() string {
+func (x *StoreOwnerQuery_Search_Data) String() string {
 	return protoimpl.X.MessageStringOf(x)
 }
 
-func (*StoreOwnerView_Search_Data) ProtoMessage() {}
+func (*StoreOwnerQuery_Search_Data) ProtoMessage() {}
 
-func (x *StoreOwnerView_Search_Data) ProtoReflect() protoreflect.Message {
+func (x *StoreOwnerQuery_Search_Data) ProtoReflect() protoreflect.Message {
 	mi := &file_iam_v1_resources_store_owner_proto_msgTypes[15]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
@@ -978,26 +978,26 @@ func (x *StoreOwnerView_Search_Data) ProtoReflect() protoreflect.Message {
 	return mi.MessageOf(x)
 }
 
-// Deprecated: Use StoreOwnerView_Search_Data.ProtoReflect.Descriptor instead.
-func (*StoreOwnerView_Search_Data) Descriptor() ([]byte, []int) {
+// Deprecated: Use StoreOwnerQuery_Search_Data.ProtoReflect.Descriptor instead.
+func (*StoreOwnerQuery_Search_Data) Descriptor() ([]byte, []int) {
 	return file_iam_v1_resources_store_owner_proto_rawDescGZIP(), []int{3, 0, 0}
 }
 
-func (x *StoreOwnerView_Search_Data) GetResults() []*StoreOwner {
+func (x *StoreOwnerQuery_Search_Data) GetResults() []*StoreOwner {
 	if x != nil {
 		return x.Results
 	}
 	return nil
 }
 
-func (x *StoreOwnerView_Search_Data) GetTotal() int64 {
+func (x *StoreOwnerQuery_Search_Data) GetTotal() int64 {
 	if x != nil {
 		return x.Total
 	}
 	return 0
 }
 
-type StoreOwnerView_SearchByTiles_TileRange struct {
+type StoreOwnerQuery_SearchByTiles_TileRange struct {
 	state         protoimpl.MessageState `protogen:"open.v1"`
 	MinX          int32                  `protobuf:"varint,1,opt,name=min_x,json=minX,proto3" json:"min_x,omitempty"`
 	MaxX          int32                  `protobuf:"varint,2,opt,name=max_x,json=maxX,proto3" json:"max_x,omitempty"`
@@ -1007,20 +1007,20 @@ type StoreOwnerView_SearchByTiles_TileRange struct {
 	sizeCache     protoimpl.SizeCache
 }
 
-func (x *StoreOwnerView_SearchByTiles_TileRange) Reset() {
-	*x = StoreOwnerView_SearchByTiles_TileRange{}
+func (x *StoreOwnerQuery_SearchByTiles_TileRange) Reset() {
+	*x = StoreOwnerQuery_SearchByTiles_TileRange{}
 	mi := &file_iam_v1_resources_store_owner_proto_msgTypes[16]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
 
-func (x *StoreOwnerView_SearchByTiles_TileRange) String() string {
+func (x *StoreOwnerQuery_SearchByTiles_TileRange) String() string {
 	return protoimpl.X.MessageStringOf(x)
 }
 
-func (*StoreOwnerView_SearchByTiles_TileRange) ProtoMessage() {}
+func (*StoreOwnerQuery_SearchByTiles_TileRange) ProtoMessage() {}
 
-func (x *StoreOwnerView_SearchByTiles_TileRange) ProtoReflect() protoreflect.Message {
+func (x *StoreOwnerQuery_SearchByTiles_TileRange) ProtoReflect() protoreflect.Message {
 	mi := &file_iam_v1_resources_store_owner_proto_msgTypes[16]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
@@ -1032,40 +1032,40 @@ func (x *StoreOwnerView_SearchByTiles_TileRange) ProtoReflect() protoreflect.Mes
 	return mi.MessageOf(x)
 }
 
-// Deprecated: Use StoreOwnerView_SearchByTiles_TileRange.ProtoReflect.Descriptor instead.
-func (*StoreOwnerView_SearchByTiles_TileRange) Descriptor() ([]byte, []int) {
+// Deprecated: Use StoreOwnerQuery_SearchByTiles_TileRange.ProtoReflect.Descriptor instead.
+func (*StoreOwnerQuery_SearchByTiles_TileRange) Descriptor() ([]byte, []int) {
 	return file_iam_v1_resources_store_owner_proto_rawDescGZIP(), []int{3, 1, 0}
 }
 
-func (x *StoreOwnerView_SearchByTiles_TileRange) GetMinX() int32 {
+func (x *StoreOwnerQuery_SearchByTiles_TileRange) GetMinX() int32 {
 	if x != nil {
 		return x.MinX
 	}
 	return 0
 }
 
-func (x *StoreOwnerView_SearchByTiles_TileRange) GetMaxX() int32 {
+func (x *StoreOwnerQuery_SearchByTiles_TileRange) GetMaxX() int32 {
 	if x != nil {
 		return x.MaxX
 	}
 	return 0
 }
 
-func (x *StoreOwnerView_SearchByTiles_TileRange) GetMinY() int32 {
+func (x *StoreOwnerQuery_SearchByTiles_TileRange) GetMinY() int32 {
 	if x != nil {
 		return x.MinY
 	}
 	return 0
 }
 
-func (x *StoreOwnerView_SearchByTiles_TileRange) GetMaxY() int32 {
+func (x *StoreOwnerQuery_SearchByTiles_TileRange) GetMaxY() int32 {
 	if x != nil {
 		return x.MaxY
 	}
 	return 0
 }
 
-type StoreOwnerView_SearchByTiles_Data struct {
+type StoreOwnerQuery_SearchByTiles_Data struct {
 	state         protoimpl.MessageState `protogen:"open.v1"`
 	Results       []*StoreOwner          `protobuf:"bytes,1,rep,name=results,proto3" json:"results,omitempty"`
 	Total         int64                  `protobuf:"varint,2,opt,name=total,proto3" json:"total,omitempty"`
@@ -1073,20 +1073,20 @@ type StoreOwnerView_SearchByTiles_Data struct {
 	sizeCache     protoimpl.SizeCache
 }
 
-func (x *StoreOwnerView_SearchByTiles_Data) Reset() {
-	*x = StoreOwnerView_SearchByTiles_Data{}
+func (x *StoreOwnerQuery_SearchByTiles_Data) Reset() {
+	*x = StoreOwnerQuery_SearchByTiles_Data{}
 	mi := &file_iam_v1_resources_store_owner_proto_msgTypes[17]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
 
-func (x *StoreOwnerView_SearchByTiles_Data) String() string {
+func (x *StoreOwnerQuery_SearchByTiles_Data) String() string {
 	return protoimpl.X.MessageStringOf(x)
 }
 
-func (*StoreOwnerView_SearchByTiles_Data) ProtoMessage() {}
+func (*StoreOwnerQuery_SearchByTiles_Data) ProtoMessage() {}
 
-func (x *StoreOwnerView_SearchByTiles_Data) ProtoReflect() protoreflect.Message {
+func (x *StoreOwnerQuery_SearchByTiles_Data) ProtoReflect() protoreflect.Message {
 	mi := &file_iam_v1_resources_store_owner_proto_msgTypes[17]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
@@ -1098,19 +1098,19 @@ func (x *StoreOwnerView_SearchByTiles_Data) ProtoReflect() protoreflect.Message 
 	return mi.MessageOf(x)
 }
 
-// Deprecated: Use StoreOwnerView_SearchByTiles_Data.ProtoReflect.Descriptor instead.
-func (*StoreOwnerView_SearchByTiles_Data) Descriptor() ([]byte, []int) {
+// Deprecated: Use StoreOwnerQuery_SearchByTiles_Data.ProtoReflect.Descriptor instead.
+func (*StoreOwnerQuery_SearchByTiles_Data) Descriptor() ([]byte, []int) {
 	return file_iam_v1_resources_store_owner_proto_rawDescGZIP(), []int{3, 1, 1}
 }
 
-func (x *StoreOwnerView_SearchByTiles_Data) GetResults() []*StoreOwner {
+func (x *StoreOwnerQuery_SearchByTiles_Data) GetResults() []*StoreOwner {
 	if x != nil {
 		return x.Results
 	}
 	return nil
 }
 
-func (x *StoreOwnerView_SearchByTiles_Data) GetTotal() int64 {
+func (x *StoreOwnerQuery_SearchByTiles_Data) GetTotal() int64 {
 	if x != nil {
 		return x.Total
 	}
@@ -1169,20 +1169,20 @@ const file_iam_v1_resources_store_owner_proto_rawDesc = "" +
 	"\x04Data:#\x8a\xb5\x18\vSTORE_OWNER\x92\xb5\x18\x06DELETE\x9a\xb5\x18\x02id\xa8\xb5\x18\x01B\x0f\n" +
 	"\x06action\x12\x05\xbaH\x02\b\x01\"]\n" +
 	"\x17StoreOwnerMutateRequest\x12B\n" +
-	"\tmutations\x18\x01 \x03(\v2\x1a.iam.v1.StoreOwnerMutationB\b\xbaH\x05\x92\x01\x02\b\x01R\tmutations\"\xbe\x05\n" +
-	"\x0eStoreOwnerView\x12\x1c\n" +
-	"\x05op_id\x18\x01 \x01(\tB\a\xbaH\x04r\x02\x10\x01R\x04opId\x127\n" +
-	"\x06search\x18\x02 \x01(\v2\x1d.iam.v1.StoreOwnerView.SearchH\x00R\x06search\x12N\n" +
-	"\x0fsearch_by_tiles\x18\x03 \x01(\v2$.iam.v1.StoreOwnerView.SearchByTilesH\x00R\rsearchByTiles\x1a\xac\x01\n" +
+	"\tmutations\x18\x01 \x03(\v2\x1a.iam.v1.StoreOwnerMutationB\b\xbaH\x05\x92\x01\x02\b\x01R\tmutations\"\xc2\x05\n" +
+	"\x0fStoreOwnerQuery\x12\x1c\n" +
+	"\x05op_id\x18\x01 \x01(\tB\a\xbaH\x04r\x02\x10\x01R\x04opId\x128\n" +
+	"\x06search\x18\x02 \x01(\v2\x1e.iam.v1.StoreOwnerQuery.SearchH\x00R\x06search\x12O\n" +
+	"\x0fsearch_by_tiles\x18\x03 \x01(\v2%.iam.v1.StoreOwnerQuery.SearchByTilesH\x00R\rsearchByTiles\x1a\xac\x01\n" +
 	"\x06Search\x129\n" +
 	"\x06common\x18\x01 \x01(\v2\x19.common.v1.SearchCriteriaB\x06\xbaH\x03\xc8\x01\x01R\x06common\x1aJ\n" +
 	"\x04Data\x12,\n" +
 	"\aresults\x18\x01 \x03(\v2\x12.iam.v1.StoreOwnerR\aresults\x12\x14\n" +
-	"\x05total\x18\x02 \x01(\x03R\x05total:\x1b\x8a\xb5\x18\vSTORE_OWNER\x92\xb5\x18\x04READ\xa8\xb5\x18\x01\x1a\xc4\x02\n" +
+	"\x05total\x18\x02 \x01(\x03R\x05total:\x1b\x8a\xb5\x18\vSTORE_OWNER\x92\xb5\x18\x04READ\xa8\xb5\x18\x01\x1a\xc5\x02\n" +
 	"\rSearchByTiles\x12\x12\n" +
-	"\x04zoom\x18\x01 \x01(\x05R\x04zoom\x12U\n" +
+	"\x04zoom\x18\x01 \x01(\x05R\x04zoom\x12V\n" +
 	"\n" +
-	"tile_range\x18\x02 \x01(\v2..iam.v1.StoreOwnerView.SearchByTiles.TileRangeB\x06\xbaH\x03\xc8\x01\x01R\ttileRange\x1a_\n" +
+	"tile_range\x18\x02 \x01(\v2/.iam.v1.StoreOwnerQuery.SearchByTiles.TileRangeB\x06\xbaH\x03\xc8\x01\x01R\ttileRange\x1a_\n" +
 	"\tTileRange\x12\x13\n" +
 	"\x05min_x\x18\x01 \x01(\x05R\x04minX\x12\x13\n" +
 	"\x05max_x\x18\x02 \x01(\x05R\x04maxX\x12\x13\n" +
@@ -1191,9 +1191,9 @@ const file_iam_v1_resources_store_owner_proto_rawDesc = "" +
 	"\x04Data\x12,\n" +
 	"\aresults\x18\x01 \x03(\v2\x12.iam.v1.StoreOwnerR\aresults\x12\x14\n" +
 	"\x05total\x18\x02 \x01(\x03R\x05total:\x1b\x8a\xb5\x18\vSTORE_OWNER\x92\xb5\x18\x04READ\xa8\xb5\x18\x01B\x0f\n" +
-	"\x06action\x12\x05\xbaH\x02\b\x01\"O\n" +
-	"\x15StoreOwnerViewRequest\x126\n" +
-	"\x05views\x18\x01 \x03(\v2\x16.iam.v1.StoreOwnerViewB\b\xbaH\x05\x92\x01\x02\b\x01R\x05viewsB~\n" +
+	"\x06action\x12\x05\xbaH\x02\b\x01\"U\n" +
+	"\x16StoreOwnerQueryRequest\x12;\n" +
+	"\aqueries\x18\x01 \x03(\v2\x17.iam.v1.StoreOwnerQueryB\b\xbaH\x05\x92\x01\x02\b\x01R\aqueriesB~\n" +
 	"\x1dcom.aliasadi.iam.v1.resourcesP\x01Z[github.com/vokhanh12/refactor-rongstore-again/server/gen/proto/iam/v1/resources;resourcespbb\x06proto3"
 
 var (
@@ -1210,26 +1210,26 @@ func file_iam_v1_resources_store_owner_proto_rawDescGZIP() []byte {
 
 var file_iam_v1_resources_store_owner_proto_msgTypes = make([]protoimpl.MessageInfo, 18)
 var file_iam_v1_resources_store_owner_proto_goTypes = []any{
-	(*StoreOwner)(nil),                             // 0: iam.v1.StoreOwner
-	(*StoreOwnerMutation)(nil),                     // 1: iam.v1.StoreOwnerMutation
-	(*StoreOwnerMutateRequest)(nil),                // 2: iam.v1.StoreOwnerMutateRequest
-	(*StoreOwnerView)(nil),                         // 3: iam.v1.StoreOwnerView
-	(*StoreOwnerViewRequest)(nil),                  // 4: iam.v1.StoreOwnerViewRequest
-	(*StoreOwnerMutation_Create)(nil),              // 5: iam.v1.StoreOwnerMutation.Create
-	(*StoreOwnerMutation_Update)(nil),              // 6: iam.v1.StoreOwnerMutation.Update
-	(*StoreOwnerMutation_UpdateAvatar)(nil),        // 7: iam.v1.StoreOwnerMutation.UpdateAvatar
-	(*StoreOwnerMutation_Delete)(nil),              // 8: iam.v1.StoreOwnerMutation.Delete
-	(*StoreOwnerMutation_Create_Data)(nil),         // 9: iam.v1.StoreOwnerMutation.Create.Data
-	(*StoreOwnerMutation_Update_Data)(nil),         // 10: iam.v1.StoreOwnerMutation.Update.Data
-	(*StoreOwnerMutation_UpdateAvatar_Data)(nil),   // 11: iam.v1.StoreOwnerMutation.UpdateAvatar.Data
-	(*StoreOwnerMutation_Delete_Data)(nil),         // 12: iam.v1.StoreOwnerMutation.Delete.Data
-	(*StoreOwnerView_Search)(nil),                  // 13: iam.v1.StoreOwnerView.Search
-	(*StoreOwnerView_SearchByTiles)(nil),           // 14: iam.v1.StoreOwnerView.SearchByTiles
-	(*StoreOwnerView_Search_Data)(nil),             // 15: iam.v1.StoreOwnerView.Search.Data
-	(*StoreOwnerView_SearchByTiles_TileRange)(nil), // 16: iam.v1.StoreOwnerView.SearchByTiles.TileRange
-	(*StoreOwnerView_SearchByTiles_Data)(nil),      // 17: iam.v1.StoreOwnerView.SearchByTiles.Data
-	(*timestamppb.Timestamp)(nil),                  // 18: google.protobuf.Timestamp
-	(*v1.SearchCriteria)(nil),                      // 19: common.v1.SearchCriteria
+	(*StoreOwner)(nil),                              // 0: iam.v1.StoreOwner
+	(*StoreOwnerMutation)(nil),                      // 1: iam.v1.StoreOwnerMutation
+	(*StoreOwnerMutateRequest)(nil),                 // 2: iam.v1.StoreOwnerMutateRequest
+	(*StoreOwnerQuery)(nil),                         // 3: iam.v1.StoreOwnerQuery
+	(*StoreOwnerQueryRequest)(nil),                  // 4: iam.v1.StoreOwnerQueryRequest
+	(*StoreOwnerMutation_Create)(nil),               // 5: iam.v1.StoreOwnerMutation.Create
+	(*StoreOwnerMutation_Update)(nil),               // 6: iam.v1.StoreOwnerMutation.Update
+	(*StoreOwnerMutation_UpdateAvatar)(nil),         // 7: iam.v1.StoreOwnerMutation.UpdateAvatar
+	(*StoreOwnerMutation_Delete)(nil),               // 8: iam.v1.StoreOwnerMutation.Delete
+	(*StoreOwnerMutation_Create_Data)(nil),          // 9: iam.v1.StoreOwnerMutation.Create.Data
+	(*StoreOwnerMutation_Update_Data)(nil),          // 10: iam.v1.StoreOwnerMutation.Update.Data
+	(*StoreOwnerMutation_UpdateAvatar_Data)(nil),    // 11: iam.v1.StoreOwnerMutation.UpdateAvatar.Data
+	(*StoreOwnerMutation_Delete_Data)(nil),          // 12: iam.v1.StoreOwnerMutation.Delete.Data
+	(*StoreOwnerQuery_Search)(nil),                  // 13: iam.v1.StoreOwnerQuery.Search
+	(*StoreOwnerQuery_SearchByTiles)(nil),           // 14: iam.v1.StoreOwnerQuery.SearchByTiles
+	(*StoreOwnerQuery_Search_Data)(nil),             // 15: iam.v1.StoreOwnerQuery.Search.Data
+	(*StoreOwnerQuery_SearchByTiles_TileRange)(nil), // 16: iam.v1.StoreOwnerQuery.SearchByTiles.TileRange
+	(*StoreOwnerQuery_SearchByTiles_Data)(nil),      // 17: iam.v1.StoreOwnerQuery.SearchByTiles.Data
+	(*timestamppb.Timestamp)(nil),                   // 18: google.protobuf.Timestamp
+	(*v1.SearchCriteria)(nil),                       // 19: common.v1.SearchCriteria
 }
 var file_iam_v1_resources_store_owner_proto_depIdxs = []int32{
 	18, // 0: iam.v1.StoreOwner.create_date:type_name -> google.protobuf.Timestamp
@@ -1239,13 +1239,13 @@ var file_iam_v1_resources_store_owner_proto_depIdxs = []int32{
 	7,  // 4: iam.v1.StoreOwnerMutation.update_avatar:type_name -> iam.v1.StoreOwnerMutation.UpdateAvatar
 	8,  // 5: iam.v1.StoreOwnerMutation.delete:type_name -> iam.v1.StoreOwnerMutation.Delete
 	1,  // 6: iam.v1.StoreOwnerMutateRequest.mutations:type_name -> iam.v1.StoreOwnerMutation
-	13, // 7: iam.v1.StoreOwnerView.search:type_name -> iam.v1.StoreOwnerView.Search
-	14, // 8: iam.v1.StoreOwnerView.search_by_tiles:type_name -> iam.v1.StoreOwnerView.SearchByTiles
-	3,  // 9: iam.v1.StoreOwnerViewRequest.views:type_name -> iam.v1.StoreOwnerView
-	19, // 10: iam.v1.StoreOwnerView.Search.common:type_name -> common.v1.SearchCriteria
-	16, // 11: iam.v1.StoreOwnerView.SearchByTiles.tile_range:type_name -> iam.v1.StoreOwnerView.SearchByTiles.TileRange
-	0,  // 12: iam.v1.StoreOwnerView.Search.Data.results:type_name -> iam.v1.StoreOwner
-	0,  // 13: iam.v1.StoreOwnerView.SearchByTiles.Data.results:type_name -> iam.v1.StoreOwner
+	13, // 7: iam.v1.StoreOwnerQuery.search:type_name -> iam.v1.StoreOwnerQuery.Search
+	14, // 8: iam.v1.StoreOwnerQuery.search_by_tiles:type_name -> iam.v1.StoreOwnerQuery.SearchByTiles
+	3,  // 9: iam.v1.StoreOwnerQueryRequest.queries:type_name -> iam.v1.StoreOwnerQuery
+	19, // 10: iam.v1.StoreOwnerQuery.Search.common:type_name -> common.v1.SearchCriteria
+	16, // 11: iam.v1.StoreOwnerQuery.SearchByTiles.tile_range:type_name -> iam.v1.StoreOwnerQuery.SearchByTiles.TileRange
+	0,  // 12: iam.v1.StoreOwnerQuery.Search.Data.results:type_name -> iam.v1.StoreOwner
+	0,  // 13: iam.v1.StoreOwnerQuery.SearchByTiles.Data.results:type_name -> iam.v1.StoreOwner
 	14, // [14:14] is the sub-list for method output_type
 	14, // [14:14] is the sub-list for method input_type
 	14, // [14:14] is the sub-list for extension type_name
@@ -1265,8 +1265,8 @@ func file_iam_v1_resources_store_owner_proto_init() {
 		(*StoreOwnerMutation_Delete_)(nil),
 	}
 	file_iam_v1_resources_store_owner_proto_msgTypes[3].OneofWrappers = []any{
-		(*StoreOwnerView_Search_)(nil),
-		(*StoreOwnerView_SearchByTiles_)(nil),
+		(*StoreOwnerQuery_Search_)(nil),
+		(*StoreOwnerQuery_SearchByTiles_)(nil),
 	}
 	type x struct{}
 	out := protoimpl.TypeBuilder{

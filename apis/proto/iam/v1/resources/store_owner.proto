@@ -164,7 +164,7 @@ message StoreOwnerMutateRequest {
 // QUERY (CQRS VIEW)
 // ============================================================
 
-message StoreOwnerView {
+message StoreOwnerQuery {
 
   string op_id = 1 [
     (buf.validate.field).string.min_len = 1
@@ -234,9 +234,9 @@ message StoreOwnerView {
 // VIEW REQUEST
 // ============================================================
 
-message StoreOwnerViewRequest {
+message StoreOwnerQueryRequest {
 
-  repeated StoreOwnerView views = 1 [
+  repeated StoreOwnerQuery queries = 1 [
     (buf.validate.field).repeated.min_items = 1
   ];
 }

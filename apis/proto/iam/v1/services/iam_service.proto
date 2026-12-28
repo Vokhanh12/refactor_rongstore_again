@@ -34,9 +34,9 @@ service IamService {
           };
     };
 
-    rpc StoreOwnerView(StoreOwnerViewRequest) returns (common.v1.ViewResponse){
+    rpc StoreOwnerQuery(StoreOwnerQueryRequest) returns (common.v1.QueryResponse){
         option (google.api.http) = {
-            post: "/v1/store-owners:view"
+            post: "/v1/store-owners:query"
             body: "*"
           };
     };
