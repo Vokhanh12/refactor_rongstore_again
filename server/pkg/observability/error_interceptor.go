@@ -19,20 +19,24 @@ func ErrorUnaryInterceptor() grpc.UnaryServerInterceptor {
 		handler grpc.UnaryHandler,
 	) (any, error) {
 		resp, err := handler(ctx, req)
+
 		if err == nil {
 			return resp, nil
 		}
 
-		var batchErr *errsp.BatchErrors
+		// Mutate, view engine
+		var batchErr *errsp.BatchErrors //  in apperr, error
 		if errors.As(err, &batchErr) {
 			return handleDispatcherError(resp, batchErr)
 		}
 
-		var appErr *errsp.AppError
+		// Base
+		var appErr *errsp.AppError // in apperror
 		if errors.As(err, &appErr) {
 			return handleCustomeError(resp, appErr)
 		}
 
+		// Base // in orgin error
 		return resp, status.Error(
 			codes.Internal,
 			"internal server error",
