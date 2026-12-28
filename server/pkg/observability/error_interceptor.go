@@ -4,7 +4,9 @@ import (
 	"context"
 	"errors"
 
-	"google.golang.org/grpc"
+	"github.com/golang/protobuf/proto"
+	errsp "github.com/vokhanh12/refactor-rongstore-again/server/internal/core/errorspec"
+	"github.com/vokhanh12/refactor-rongstore-again/server/pkg/observability/grpc"
 	"google.golang.org/grpc/codes"
 	"google.golang.org/grpc/status"
 )
@@ -21,14 +23,14 @@ func ErrorUnaryInterceptor() grpc.UnaryServerInterceptor {
 			return resp, nil
 		}
 
-		var multipleErr *dp.MultipleError
-		if errors.As(err, &multipleErr) {
-			return dispatcherErrors(resp, multipleErr)
+		var batchErr *errsp.BatchErrors
+		if errors.As(err, &batchErr) {
+			return handleDispatcherError(resp, batchErr)
 		}
 
-		var appErr *apperrors.AppError
+		var appErr *errsp.AppError
 		if errors.As(err, &appErr) {
-			return appError(resp, appErr)
+			return handleCustomeError(resp, appErr)
 		}
 
 		return resp, status.Error(
@@ -39,10 +41,47 @@ func ErrorUnaryInterceptor() grpc.UnaryServerInterceptor {
 	}
 }
 
-func handleDispatcherError() {
+func handleDispatcherError(
+	resp any,
+	batchErr *errsp.BatchErrors,
+) (any, error) {
+
+	if batchErr == nil || batchErr.Empty() {
+		return resp, nil
+	}
+
+	details := make([]proto.Message, 0, len(batchErr.Items)+1)
+
+	for _, opfail := range batchErr.Items {
+		if opfail == nil {
+			continue
+		}
+
+		// 1. HANDLE CUSTOM ERROR
+		// 2. HANDLE ORGIN ERROR
+		// 3. CUSTOM BASE REPONSE FOR CUSTOME AND ORGIN IN TRANSPORT
+
+		var appErr *errsp.AppError
+		if errors.As(opfail.Cause, &appErr) {
+			details = append(
+				details,
+				grpc.ToCode(&opErr.OpID, appErr),
+			)
+			continue
+		}
+
+		details = append(
+			details,
+			mapper.ToAppErrorInfo(
+				&opErr.OpID,
+				&apperrors.INTERNAL_FALLBACK,
+			),
+		)
+
+	}
 
 }
 
-func handleCustomeError() {
+func handleCustomeError(resp any, aerr *errsp.AppError) {
 
 }
