@@ -5,6 +5,7 @@ import (
 	"errors"
 
 	"github.com/golang/protobuf/proto"
+	comv1rs "github.com/vokhanh12/refactor-rongstore-again/server/gen/proto/core/common/v1/resources"
 	errsp "github.com/vokhanh12/refactor-rongstore-again/server/internal/core/errorspec"
 	"github.com/vokhanh12/refactor-rongstore-again/server/pkg/observability/grpc"
 	"google.golang.org/grpc/codes"
@@ -57,20 +58,27 @@ func handleDispatcherError(
 	details := make([]proto.Message, 0, len(batchErr.Items)+1)
 
 	for _, opfail := range batchErr.Items {
+
 		if opfail == nil {
 			continue
 		}
+
+		metadata := &comv1rs.MetadataReponse{}
 
 		// 1. HANDLE CUSTOM ERROR
 		// 2. HANDLE ORGIN ERROR
 		// 3. CUSTOM BASE REPONSE FOR CUSTOME AND ORGIN IN TRANSPORT
 
-		var appErr *errsp.AppError
-		if errors.As(opfail.Cause, &appErr) {
-			details = append(
-				details,
-				grpc.ToCode(&opErr.OpID, appErr),
-			)
+		var aerr *errsp.AppError
+		if errors.As(opfail.Cause, &aerr) {
+			grpc.ToStatus(aerr.Code, aerr.Message, comv1rs.ErrorDetailnfo{
+				Metadata:   metadata,
+				Reason:     aerr.Code,
+				Domain:     aerr.Domain,
+				Layer:      aerr.Layer,
+				Message:    aerr.Message,
+				Violations: ToProtoViolations(aerr.Violations),
+			})
 			continue
 		}
 

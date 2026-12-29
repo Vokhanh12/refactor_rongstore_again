@@ -1,6 +1,9 @@
 package grpc
 
-import "google.golang.org/grpc/codes"
+import (
+	"google.golang.org/grpc/codes"
+	"google.golang.org/grpc/status"
+)
 
 var grpcCodeMap = map[string]codes.Code{
 	"OK":                 codes.OK,
@@ -22,10 +25,23 @@ var grpcCodeMap = map[string]codes.Code{
 	"Unauthenticated":    codes.Unauthenticated,
 }
 
-func ToCode(code string) codes.Code {
+func toCode(code string) codes.Code {
 	if c, ok := grpcCodeMap[code]; ok {
 		return c
 	}
 
 	return codes.Internal
+}
+
+func ToStatus(code string, msg string, details any) (any, error) {
+
+	st := status.New(
+		toCode(code),
+		msg,
+	)
+
+	return st.WithDetails(
+		details,
+	)
+
 }

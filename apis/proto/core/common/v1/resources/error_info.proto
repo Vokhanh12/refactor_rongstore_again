@@ -13,7 +13,7 @@ message Violation {
   string hint = 4;
 }
 
-message AppErrorInfo {
+message ErrorDetailnfo {
   string reason = 1;
   string domain = 2;
   ResponseMetadata metadata = 3;

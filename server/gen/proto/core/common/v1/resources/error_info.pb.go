@@ -89,7 +89,7 @@ func (x *Violation) GetHint() string {
 	return ""
 }
 
-type AppErrorInfo struct {
+type ErrorDetailnfo struct {
 	state         protoimpl.MessageState `protogen:"open.v1"`
 	Reason        string                 `protobuf:"bytes,1,opt,name=reason,proto3" json:"reason,omitempty"`
 	Domain        string                 `protobuf:"bytes,2,opt,name=domain,proto3" json:"domain,omitempty"`
@@ -101,20 +101,20 @@ type AppErrorInfo struct {
 	sizeCache     protoimpl.SizeCache
 }
 
-func (x *AppErrorInfo) Reset() {
-	*x = AppErrorInfo{}
+func (x *ErrorDetailnfo) Reset() {
+	*x = ErrorDetailnfo{}
 	mi := &file_core_common_v1_resources_error_info_proto_msgTypes[1]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
 
-func (x *AppErrorInfo) String() string {
+func (x *ErrorDetailnfo) String() string {
 	return protoimpl.X.MessageStringOf(x)
 }
 
-func (*AppErrorInfo) ProtoMessage() {}
+func (*ErrorDetailnfo) ProtoMessage() {}
 
-func (x *AppErrorInfo) ProtoReflect() protoreflect.Message {
+func (x *ErrorDetailnfo) ProtoReflect() protoreflect.Message {
 	mi := &file_core_common_v1_resources_error_info_proto_msgTypes[1]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
@@ -126,47 +126,47 @@ func (x *AppErrorInfo) ProtoReflect() protoreflect.Message {
 	return mi.MessageOf(x)
 }
 
-// Deprecated: Use AppErrorInfo.ProtoReflect.Descriptor instead.
-func (*AppErrorInfo) Descriptor() ([]byte, []int) {
+// Deprecated: Use ErrorDetailnfo.ProtoReflect.Descriptor instead.
+func (*ErrorDetailnfo) Descriptor() ([]byte, []int) {
 	return file_core_common_v1_resources_error_info_proto_rawDescGZIP(), []int{1}
 }
 
-func (x *AppErrorInfo) GetReason() string {
+func (x *ErrorDetailnfo) GetReason() string {
 	if x != nil {
 		return x.Reason
 	}
 	return ""
 }
 
-func (x *AppErrorInfo) GetDomain() string {
+func (x *ErrorDetailnfo) GetDomain() string {
 	if x != nil {
 		return x.Domain
 	}
 	return ""
 }
 
-func (x *AppErrorInfo) GetMetadata() *ResponseMetadata {
+func (x *ErrorDetailnfo) GetMetadata() *ResponseMetadata {
 	if x != nil {
 		return x.Metadata
 	}
 	return nil
 }
 
-func (x *AppErrorInfo) GetMessage() string {
+func (x *ErrorDetailnfo) GetMessage() string {
 	if x != nil {
 		return x.Message
 	}
 	return ""
 }
 
-func (x *AppErrorInfo) GetLayer() string {
+func (x *ErrorDetailnfo) GetLayer() string {
 	if x != nil {
 		return x.Layer
 	}
 	return ""
 }
 
-func (x *AppErrorInfo) GetViolations() []*Violation {
+func (x *ErrorDetailnfo) GetViolations() []*Violation {
 	if x != nil {
 		return x.Violations
 	}
@@ -182,8 +182,8 @@ const file_core_common_v1_resources_error_info_proto_rawDesc = "" +
 	"\x05field\x18\x01 \x01(\tR\x05field\x12\x18\n" +
 	"\amessage\x18\x02 \x01(\tR\amessage\x12\x16\n" +
 	"\x06reason\x18\x03 \x01(\tR\x06reason\x12\x12\n" +
-	"\x04hint\x18\x04 \x01(\tR\x04hint\"\xdd\x01\n" +
-	"\fAppErrorInfo\x12\x16\n" +
+	"\x04hint\x18\x04 \x01(\tR\x04hint\"\xdf\x01\n" +
+	"\x0eErrorDetailnfo\x12\x16\n" +
 	"\x06reason\x18\x01 \x01(\tR\x06reason\x12\x16\n" +
 	"\x06domain\x18\x02 \x01(\tR\x06domain\x127\n" +
 	"\bmetadata\x18\x03 \x01(\v2\x1b.common.v1.ResponseMetadataR\bmetadata\x12\x18\n" +
@@ -208,12 +208,12 @@ func file_core_common_v1_resources_error_info_proto_rawDescGZIP() []byte {
 var file_core_common_v1_resources_error_info_proto_msgTypes = make([]protoimpl.MessageInfo, 2)
 var file_core_common_v1_resources_error_info_proto_goTypes = []any{
 	(*Violation)(nil),        // 0: common.v1.Violation
-	(*AppErrorInfo)(nil),     // 1: common.v1.AppErrorInfo
+	(*ErrorDetailnfo)(nil),   // 1: common.v1.ErrorDetailnfo
 	(*ResponseMetadata)(nil), // 2: common.v1.ResponseMetadata
 }
 var file_core_common_v1_resources_error_info_proto_depIdxs = []int32{
-	2, // 0: common.v1.AppErrorInfo.metadata:type_name -> common.v1.ResponseMetadata
-	0, // 1: common.v1.AppErrorInfo.violations:type_name -> common.v1.Violation
+	2, // 0: common.v1.ErrorDetailnfo.metadata:type_name -> common.v1.ResponseMetadata
+	0, // 1: common.v1.ErrorDetailnfo.violations:type_name -> common.v1.Violation
 	2, // [2:2] is the sub-list for method output_type
 	2, // [2:2] is the sub-list for method input_type
 	2, // [2:2] is the sub-list for extension type_name
