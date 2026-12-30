@@ -1,6 +1,7 @@
 package grpc
 
 import (
+	"github.com/golang/protobuf/proto"
 	"google.golang.org/grpc/codes"
 	"google.golang.org/grpc/status"
 )
@@ -33,7 +34,7 @@ func toCode(code string) codes.Code {
 	return codes.Internal
 }
 
-func ToStatus(code string, msg string, details any) (any, error) {
+func ToStatus(code string, msg string, details proto.Message) (*status.Status, error) {
 
 	st := status.New(
 		toCode(code),

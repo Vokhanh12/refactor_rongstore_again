@@ -55,7 +55,7 @@ func handleDispatcherError(
 		return resp, nil
 	}
 
-	details := make([]proto.Message, 0, len(batchErr.Items)+1)
+	message := make([]proto.Message, 0, len(batchErr.Items)+1)
 
 	for _, opfail := range batchErr.Items {
 
@@ -71,19 +71,38 @@ func handleDispatcherError(
 
 		var aerr *errsp.AppError
 		if errors.As(opfail.Cause, &aerr) {
-			grpc.ToStatus(aerr.Code, aerr.Message, comv1rs.ErrorDetailnfo{
+
+			violations := make([]*comv1rs.Violation, 0, len(aerr.Violations))
+
+			for _, vio := range violations {
+				violations = append(violations, &comv1rs.Violation{
+					Field:   vio.Field,
+					Message: vio.Message,
+					Reason:  vio.Reason,
+					Hint:    vio.Hint,
+				})
+			}
+
+			status, err := grpc.ToStatus(aerr.Code, aerr.Message, &comv1rs.ErrorDetailnfo{
 				Metadata:   metadata,
 				Reason:     aerr.Code,
 				Domain:     aerr.Domain,
 				Layer:      aerr.Layer,
 				Message:    aerr.Message,
-				Violations: ToProtoViolations(aerr.Violations),
+				Violations: violations,
 			})
+
+			if err != nil {
+
+			}
+
+			message = append(message, status)
+
 			continue
 		}
 
-		details = append(
-			details,
+		message = append(
+			message,
 			mapper.ToAppErrorInfo(
 				&opErr.OpID,
 				&apperrors.INTERNAL_FALLBACK,
@@ -95,5 +114,8 @@ func handleDispatcherError(
 }
 
 func handleCustomeError(resp any, aerr *errsp.AppError) {
-
 }
+
+func handleError()
+
+func handleViolcation()
